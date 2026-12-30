@@ -44,3 +44,9 @@ The default `mvn clean test` runs both traditional TestNG tests and BDD scenario
 - Reports: `target/cucumber-report.html`, `target/cucumber-report.json`, and `target/surefire-reports/`.
 
 In Eclipse, import as an Existing Maven Project, then run `bdd-testng.xml` as a TestNG Suite. The Cucumber Eclipse plugin is optional for feature-file editing. JDK 17, Maven, an installed browser and internet access to SauceDemo and Maven repositories are required. Dependencies are pinned example versions, not necessarily the latest. Browser execution has not been verified in the creation environment.
+
+## Jenkins CI Integration
+- Automatic build execution using Poll SCM.
+- TestNG and Cucumber BDD execution.
+- HTML report publishing.
+- Automated test result tracking.
