@@ -52,7 +52,6 @@
 
     </properties>
 
-
     <!-- ================= DEPENDENCIES ================= -->
 
     <dependencies>
@@ -65,7 +64,6 @@
             <version>${selenium.version}</version>
         </dependency>
 
-
         <!-- 2. TESTNG -->
 
         <dependency>
@@ -74,7 +72,6 @@
             <version>${testng.version}</version>
             <scope>test</scope>
         </dependency>
-
 
         <!-- 3. CUCUMBER BDD -->
 
@@ -92,7 +89,6 @@
             <scope>test</scope>
         </dependency>
 
-
         <!-- 4. REST API TESTING -->
 
         <dependency>
@@ -109,7 +105,6 @@
             <scope>test</scope>
         </dependency>
 
-
         <!-- 5. EXTENT REPORTS -->
 
         <dependency>
@@ -117,7 +112,6 @@
             <artifactId>extentreports</artifactId>
             <version>${extentreports.version}</version>
         </dependency>
-
 
         <!-- 6. LOG4J2 LOGGING -->
 
@@ -140,23 +134,19 @@
             <scope>test</scope>
         </dependency>
 
+        <!-- 7. JSON PROCESSING -->
 
-        
-		<!-- 7. JSON PROCESSING -->
-		
-		<dependency>
-		    <groupId>com.fasterxml.jackson.core</groupId>
-		    <artifactId>jackson-databind</artifactId>
-		    <version>${jackson.version}</version>
-		</dependency>
-		
-		<dependency>
-		    <groupId>com.fasterxml.jackson.core</groupId>
-		    <artifactId>jackson-annotations</artifactId>
-		    <version>2.22</version>
-		</dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>${jackson.version}</version>
+        </dependency>
 
-
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-annotations</artifactId>
+            <version>2.22</version>
+        </dependency>
 
         <!-- 8. EXCEL DATA HANDLING -->
 
@@ -167,7 +157,6 @@
             <scope>test</scope>
         </dependency>
 
-
         <!-- 9. COMMON FILE UTILITIES -->
 
         <dependency>
@@ -175,7 +164,6 @@
             <artifactId>commons-io</artifactId>
             <version>${commons-io.version}</version>
         </dependency>
-
 
         <!-- 10. DYNAMIC TEST DATA -->
 
@@ -185,7 +173,6 @@
             <version>${datafaker.version}</version>
             <scope>test</scope>
         </dependency>
-
 
         <!-- 11. MYSQL DATABASE CONNECTIVITY -->
 
@@ -197,7 +184,6 @@
         </dependency>
 
     </dependencies>
-
 
     <!-- ================= BUILD CONFIGURATION ================= -->
 
@@ -215,26 +201,113 @@
                 <configuration>
                     <release>17</release>
                 </configuration>
+
             </plugin>
 
-
-            <!-- TESTNG TEST EXECUTION -->
+            <!-- TESTNG AND CUCUMBER TEST EXECUTION -->
 
             <plugin>
-			    <groupId>org.apache.maven.plugins</groupId>
-			    <artifactId>maven-surefire-plugin</artifactId>
-			    <version>3.5.4</version>
-			
-			    <configuration>
-			        <includes>
-			            <include>**/*Test.java</include>
-			            <include>**/TestRunner.java</include>
-			        </includes>
-			    </configuration>
-			</plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.4</version>
+
+                <configuration>
+
+                    <includes>
+                        <include>**/*Test.java</include>
+                        <include>**/TestRunner.java</include>
+                    </includes>
+
+                </configuration>
+
+            </plugin>
 
         </plugins>
 
     </build>
+
+    <!-- ================= MAVEN PROFILES ================= -->
+
+    <profiles>
+
+        <!-- 1. ALL TEST CASES -->
+
+        <profile>
+
+            <id>all</id>
+
+        </profile>
+
+        <!-- 2. SMOKE TEST CASES -->
+
+        <profile>
+
+            <id>smoke</id>
+
+            <build>
+
+                <plugins>
+
+                    <plugin>
+
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-surefire-plugin</artifactId>
+
+                        <configuration>
+
+                            <groups>smoke,cucumber</groups>
+
+                            <systemPropertyVariables>
+
+                                <cucumber.filter.tags>@smoke</cucumber.filter.tags>
+
+                            </systemPropertyVariables>
+
+                        </configuration>
+
+                    </plugin>
+
+                </plugins>
+
+            </build>
+
+        </profile>
+
+        <!-- 3. REGRESSION TEST CASES -->
+
+        <profile>
+
+            <id>regression</id>
+
+            <build>
+
+                <plugins>
+
+                    <plugin>
+
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-surefire-plugin</artifactId>
+
+                        <configuration>
+
+                            <groups>regression,cucumber</groups>
+
+                            <systemPropertyVariables>
+
+                                <cucumber.filter.tags>@smoke or @regression</cucumber.filter.tags>
+
+                            </systemPropertyVariables>
+
+                        </configuration>
+
+                    </plugin>
+
+                </plugins>
+
+            </build>
+
+        </profile>
+
+    </profiles>
 
 </project>
