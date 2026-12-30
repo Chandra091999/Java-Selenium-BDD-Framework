@@ -11,7 +11,7 @@ import utils.ScreenshotUtils;
 public class BaseTest {
     protected WebDriver driver;
 
-    @BeforeMethod
+    @BeforeMethod(alwaysRun = true)
     public void setUp() {
         driver = DriverFactory.createDriver();
         driver.manage().window().maximize();

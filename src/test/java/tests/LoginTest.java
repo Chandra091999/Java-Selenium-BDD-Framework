@@ -1,4 +1,6 @@
+
 package tests;
+
 import base.BaseTest;
 import pages.LoginPage;
 import pages.InventoryPage;
@@ -7,21 +9,35 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 
 public class LoginTest extends BaseTest {
-    @Test
+
+    @Test(groups = {"smoke", "regression"})
     public void validLogin() {
-        new LoginPage(driver).login(ConfigReader.get("username"), ConfigReader.get("password"));
-        Assert.assertEquals(new InventoryPage(driver).getTitle(), "Products");
+        new LoginPage(driver).login(
+            ConfigReader.get("username"),
+            ConfigReader.get("password")
+        );
+        Assert.assertEquals(
+            new InventoryPage(driver).getTitle(), "Products"
+        );
     }
-    @Test
+
+    @Test(groups = {"regression"})
     public void invalidLogin() {
         LoginPage page = new LoginPage(driver);
         page.login("invalid_user", "wrong_password");
-        Assert.assertTrue(page.getErrorMessage().contains("Username and password do not match"));
+        Assert.assertTrue(
+            page.getErrorMessage().contains(
+                "Username and password do not match"
+            )
+        );
     }
-    @Test
+
+    @Test(groups = {"regression"})
     public void emptyCredentials() {
         LoginPage page = new LoginPage(driver);
         page.login("", "");
-        Assert.assertTrue(page.getErrorMessage().contains("Username is required"));
+        Assert.assertTrue(
+            page.getErrorMessage().contains("Username is required")
+        );
     }
 }
