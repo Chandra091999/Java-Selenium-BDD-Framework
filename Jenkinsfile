@@ -9,11 +9,17 @@ pipeline {
         maven 'Maven3'
     }
 
+	
     options {
         timestamps()
         disableConcurrentBuilds()
         skipDefaultCheckout(true)
     }
+    
+    triggers {
+    cron('TZ=Asia/Kolkata\n0 22 * * *')
+	}
+	
 
     parameters {
 
